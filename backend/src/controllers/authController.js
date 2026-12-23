@@ -97,6 +97,29 @@ export async function changeAdminPassword(req, res, next) {
       message: 'Password updated successfully.',
       mustChangePassword: false,
       accessToken: freshAuth?.session?.access_token || null,
+      refreshToken: freshAuth?.session?.refresh_token || null,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function refreshAdminSession(req, res, next) {
+  try {
+    const { refreshToken } = req.validatedBody;
+    const authClient = createSupabaseAuthClient();
+    const { data, error } = await authClient.auth.refreshSession({
+      refresh_token: refreshToken,
+    });
+
+    if (error || !data?.session) {
+      return res.status(401).json({ error: 'Session expired. Please sign in again.' });
+    }
+
+    return res.json({
+      accessToken: data.session.access_token,
+      refreshToken: data.session.refresh_token,
+      expiresAt: data.session.expires_at,
     });
   } catch (err) {
     return next(err);

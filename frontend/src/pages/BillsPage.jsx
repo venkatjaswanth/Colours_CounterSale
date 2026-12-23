@@ -20,12 +20,20 @@ export default function BillsPage() {
   const [error, setError] = useState('');
 
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [preset, setPreset] = useState('all');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [selectedBill, setSelectedBill] = useState(null);
   const [printBill, setPrintBill] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   const loadBills = useCallback(async () => {
     setLoading(true);
@@ -34,7 +42,7 @@ export default function BillsPage() {
       const data = await fetchBillsRequest({
         page: currentPage,
         limit: PAGE_SIZE,
-        search,
+        search: debouncedSearch,
         preset,
         startDate,
         endDate,
@@ -48,7 +56,7 @@ export default function BillsPage() {
     } finally {
       setLoading(false);
     }
-  }, [currentPage, search, preset, startDate, endDate]);
+  }, [currentPage, debouncedSearch, preset, startDate, endDate]);
 
   useEffect(() => {
     loadBills();
@@ -56,7 +64,7 @@ export default function BillsPage() {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [search, preset, startDate, endDate]);
+  }, [debouncedSearch, preset, startDate, endDate]);
 
   const handleDateChange = (bound, val) => {
     if (bound === 'start') setStartDate(val);

@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
+  clearApiAuthTokens,
   getApiAuthToken,
-  setApiAuthToken,
+  setApiAuthTokens,
   setOnUnauthorized,
 } from '../api/client';
 import {
@@ -17,7 +18,7 @@ export function AuthProvider({ children }) {
   const [authLoading, setAuthLoading] = useState(() => Boolean(getApiAuthToken()));
 
   const logout = useCallback(() => {
-    setApiAuthToken('');
+    clearApiAuthTokens();
     setAdmin(null);
   }, []);
 
@@ -52,7 +53,7 @@ export function AuthProvider({ children }) {
     }
     try {
       const data = await loginRequest(username.trim(), password);
-      setApiAuthToken(data.accessToken);
+      setApiAuthTokens(data.accessToken, data.refreshToken);
       setAdmin(data.admin);
       return { ok: true };
     } catch (err) {
@@ -73,7 +74,7 @@ export function AuthProvider({ children }) {
     try {
       const data = await changePasswordRequest(currentPassword, newPassword);
       if (data.accessToken) {
-        setApiAuthToken(data.accessToken);
+        setApiAuthTokens(data.accessToken, data.refreshToken);
       }
       setAdmin((prev) =>
         prev ? { ...prev, mustChangePassword: Boolean(data.mustChangePassword) } : prev
