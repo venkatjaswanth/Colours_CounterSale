@@ -14,6 +14,15 @@ REVOKE ALL ON public.daily_token_counters FROM anon;
 REVOKE ALL ON public.bills FROM anon;
 REVOKE ALL ON public.bill_items FROM anon;
 
+-- Grant explicit table & sequence privileges to backend service_role
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.admin_profiles TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.menu_items TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.daily_token_counters TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.bills TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.bill_items TO service_role;
+GRANT USAGE, SELECT ON SEQUENCE public.bill_number_seq TO service_role;
+
 -- Helper check: current authenticated user is a registered admin
 -- Hardened with explicit search_path and schema-qualified references
 CREATE OR REPLACE FUNCTION public.is_pos_admin()

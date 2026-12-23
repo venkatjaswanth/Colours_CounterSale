@@ -5,10 +5,12 @@ export async function loginAdmin(req, res, next) {
     const { username, password } = req.validatedBody;
     const supabaseAdmin = getSupabaseAdmin();
 
+    const identifierField = username.includes('@') ? 'email' : 'username';
+
     const { data: profile, error: profileErr } = await supabaseAdmin
       .from('admin_profiles')
       .select('id, username, email, must_change_password')
-      .eq('username', username)
+      .eq(identifierField, username)
       .single();
 
     if (profileErr || !profile) {
