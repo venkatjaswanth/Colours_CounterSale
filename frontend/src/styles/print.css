@@ -1,0 +1,45 @@
+@media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  /* Completely remove main app from print layout to prevent extra blank pages */
+  #root {
+    display: none !important;
+  }
+
+  #printable-receipt {
+    display: block !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 3mm 3mm 4mm 3mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  #printable-receipt.receipt-58mm {
+    width: 58mm !important;
+    max-width: 58mm !important;
+    font-size: 11px !important;
+  }
+
+  #printable-receipt.receipt-80mm {
+    width: 80mm !important;
+    max-width: 80mm !important;
+    font-size: 12px !important;
+  }
+}
