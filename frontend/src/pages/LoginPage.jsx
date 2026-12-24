@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Store, Lock, User, Eye, EyeOff, ArrowRight } from 'lucide-react';
+import { Lock, User, Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { STALL_NAME } from '../config/constants';
 
@@ -35,9 +35,11 @@ export default function LoginPage() {
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
         {/* Header */}
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900 text-white">
-            <Store className="h-6 w-6" />
-          </div>
+          <img
+            src="/colours-logo.png"
+            alt="COLOURS Logo"
+            className="mx-auto mb-4 h-12 w-auto rounded-lg border border-slate-200 object-contain shadow-sm"
+          />
           <h1 className="text-xl font-bold tracking-tight text-slate-900">{STALL_NAME}</h1>
           <p className="mt-1 text-sm text-slate-500">Internal Counter POS — Administrator Login</p>
         </div>

@@ -7,7 +7,6 @@ import {
   BarChart3,
   IndianRupee,
   LogOut,
-  Store,
   ShieldCheck,
   KeyRound,
   X,
@@ -49,14 +48,16 @@ export default function Sidebar({ isOpen, onClose }) {
         }`}
       >
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between border-b border-slate-800 px-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white">
-              <Store className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-bold tracking-tight text-white">CounterPOS</p>
-              <p className="max-w-[140px] truncate text-[11px] text-slate-400">{STALL_NAME}</p>
+        <div className="flex h-16 items-center justify-between border-b border-slate-800 px-4">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <img
+              src="/colours-logo.png"
+              alt="COLOURS"
+              className="h-8 w-auto shrink-0 rounded border border-slate-700 object-contain"
+            />
+            <div className="min-w-0">
+              <p className="text-xs font-bold tracking-tight text-white">CounterPOS</p>
+              <p className="max-w-[110px] truncate text-[10px] text-slate-400">{STALL_NAME}</p>
             </div>
           </div>
           <button
