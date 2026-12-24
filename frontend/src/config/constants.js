@@ -1,4 +1,4 @@
-export const STALL_NAME = 'ROYAL BIRYANI STALL';
+export const STALL_NAME = 'BIRYANI STALL';
 export const STALL_SUBTITLE = 'Counter Sales Receipt';
 export const CURRENCY_SYMBOL = '₹';
 export const STALL_TIMEZONE = 'Asia/Kolkata';
