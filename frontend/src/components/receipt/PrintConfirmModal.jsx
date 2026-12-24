@@ -36,10 +36,10 @@ export default function PrintConfirmModal({ isOpen, onClose, bill, isReprint = f
                   key={pw.id}
                   type="button"
                   onClick={() => setPaperWidth(pw.id)}
-                  className={`rounded-md border px-3 py-2 text-xs font-semibold transition-colors duration-150 ${
+                  className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
                     paperWidth === pw.id
-                      ? 'border-primary bg-primary text-on-primary'
-                      : 'border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low'
+                      ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
+                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                   }`}
                 >
                   {pw.label}
@@ -49,23 +49,23 @@ export default function PrintConfirmModal({ isOpen, onClose, bill, isReprint = f
           </div>
 
           {/* Receipt Preview inside Modal */}
-          <div className="max-h-[360px] overflow-y-auto rounded-md bg-surface-container p-4">
+          <div className="max-h-[360px] overflow-y-auto rounded-lg bg-slate-100 p-4">
             <ThermalReceipt bill={bill} paperWidth={paperWidth} />
           </div>
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-2 border-t border-outline-variant pt-3">
+          <div className="flex items-center justify-end gap-2 border-t border-slate-200 pt-3">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md border border-outline-variant px-4 py-2 text-sm font-semibold text-on-surface transition-colors duration-150 hover:bg-surface-container-low"
+              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleConfirmPrint}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary shadow-sm transition-colors duration-150 hover:bg-primary-container"
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
             >
               <Printer className="h-4 w-4" />
               <span>Confirm & Print</span>

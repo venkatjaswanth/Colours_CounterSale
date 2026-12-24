@@ -15,46 +15,42 @@ export default function OrderConfirmedModal({ isOpen, onClose, bill, onOpenPrint
     >
       <div className="space-y-4">
         {/* Token Banner */}
-        <div className="flex items-center justify-between rounded-lg border border-success/30 bg-success-container p-4">
+        <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 p-4">
           <div className="flex items-center gap-3">
-            <CheckCircle2 className="h-8 w-8 text-success" />
+            <CheckCircle2 className="h-8 w-8 text-emerald-600" />
             <div>
-              <p className="text-xs font-semibold text-on-success-container">Token Number</p>
-              <p className="font-mono text-2xl font-bold text-on-success-container tabular-nums">
+              <p className="text-xs font-medium text-emerald-800">Token Number</p>
+              <p className="font-mono text-2xl font-bold text-emerald-900 tabular-nums">
                 #{formatToken(bill.tokenNumber)}
               </p>
             </div>
           </div>
           <div className="text-right">
-            <p className="font-mono text-xs font-semibold text-on-success-container">
-              Bill No: {bill.billNumber}
-            </p>
-            <p className="font-mono text-xs text-on-success-container/80">
-              {formatTime(bill.createdAt)}
-            </p>
+            <p className="text-xs text-emerald-700">Bill No: {bill.billNumber}</p>
+            <p className="text-xs text-emerald-700">{formatTime(bill.createdAt)}</p>
           </div>
         </div>
 
         {/* Itemized Summary */}
-        <div className="rounded-md border border-outline-variant bg-surface-container-low p-3">
-          <div className="mb-2 flex justify-between border-b border-outline-variant pb-1.5 text-xs font-semibold text-on-surface-variant">
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div className="mb-2 flex justify-between border-b border-slate-200 pb-1.5 text-xs font-semibold text-slate-500">
             <span>Item</span>
             <span>Qty × Price = Total</span>
           </div>
           <div className="max-h-44 space-y-1.5 overflow-y-auto text-sm">
             {bill.items.map((item) => (
               <div key={item.id} className="flex items-center justify-between">
-                <span className="font-semibold text-on-surface">{item.itemNameSnapshot}</span>
-                <span className="font-mono text-xs text-on-surface-variant tabular-nums">
+                <span className="font-medium text-slate-800">{item.itemNameSnapshot}</span>
+                <span className="font-mono text-xs text-slate-600 tabular-nums">
                   {item.quantity} × {formatCurrency(item.unitPriceSnapshot)} ={' '}
-                  <strong className="text-on-surface">{formatCurrency(item.lineTotal)}</strong>
+                  <strong className="text-slate-900">{formatCurrency(item.lineTotal)}</strong>
                 </span>
               </div>
             ))}
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-outline-variant pt-2.5">
-            <span className="text-sm font-bold text-on-surface">Grand Total</span>
-            <span className="font-mono text-lg font-bold text-primary tabular-nums">
+          <div className="mt-3 flex items-center justify-between border-t border-slate-200 pt-2.5">
+            <span className="text-sm font-semibold text-slate-700">Grand Total</span>
+            <span className="font-mono text-lg font-bold text-slate-900 tabular-nums">
               {formatCurrency(bill.totalAmount)}
             </span>
           </div>
@@ -65,14 +61,14 @@ export default function OrderConfirmedModal({ isOpen, onClose, bill, onOpenPrint
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-2 text-sm font-semibold text-on-surface transition-colors duration-150 hover:bg-surface-container-low"
+            className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             New Order
           </button>
           <button
             type="button"
             onClick={onOpenPrint}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary shadow-sm transition-colors duration-150 hover:bg-primary-container"
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
           >
             <Printer className="h-4 w-4" />
             <span>Print Bill</span>

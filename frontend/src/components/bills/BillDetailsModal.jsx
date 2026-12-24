@@ -50,18 +50,18 @@ export default function BillDetailsModal({ isOpen, onClose, bill, onPrint }) {
           </span>
         </div>
 
-        <div className="flex justify-end gap-2 border-t border-outline-variant pt-3">
+        <div className="flex justify-end gap-2 border-t border-slate-200 pt-3">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md border border-outline-variant px-4 py-2 text-sm font-semibold text-on-surface transition-colors duration-150 hover:bg-surface-container-low"
+            className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             Close
           </button>
           <button
             type="button"
             onClick={() => onPrint(bill)}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors duration-150 hover:bg-primary-container"
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
           >
             <Printer className="h-4 w-4" />
             <span>Reprint Receipt</span>
