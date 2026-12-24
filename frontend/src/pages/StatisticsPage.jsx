@@ -49,13 +49,11 @@ export default function StatisticsPage() {
   const maxQty = stats.bestSeller?.quantitySold || 1;
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold tracking-tight text-on-surface">
-            Statistics — Item-Wise Sales
-          </h1>
-          <p className="text-sm font-medium text-on-surface-variant">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-bold text-slate-900">Statistics — Item-Wise Sales</h1>
+          <p className="text-xs text-slate-500">
             Calculated from confirmed bills only. Archived items remain visible in historical reports.
           </p>
         </div>
@@ -70,24 +68,24 @@ export default function StatisticsPage() {
       </div>
 
       {error && (
-        <div className="rounded-md border border-error/30 bg-error-container px-4 py-3 text-xs font-semibold text-on-error-container">
+        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-medium text-red-700">
           {error}
         </div>
       )}
 
-      {/* 3 KPI Summary Cards */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {/* Summary Cards */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard
           label="Total Confirmed Bills"
           value={stats.totalBills}
           icon={Receipt}
-          accent="primary"
+          accent="slate"
         />
         <StatCard
           label="Total Items Sold"
           value={stats.totalItemsSold}
           icon={ShoppingBag}
-          accent="primary"
+          accent="blue"
         />
         <StatCard
           label="Best-Selling Item"
@@ -101,76 +99,61 @@ export default function StatisticsPage() {
       </div>
 
       {/* Item-Wise Sales Table */}
-      <section className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
-        <div className="border-b border-outline-variant bg-surface-container-low px-4 py-3">
-          <h2 className="text-base font-bold text-on-surface">Item-Wise Sales Statistics</h2>
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div className="border-b border-slate-200 px-5 py-3.5">
+          <h2 className="text-sm font-bold text-slate-900">Item-Wise Sales Statistics</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left">
-            <thead>
-              <tr className="border-b border-outline-variant">
-                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
-                  Food Item
-                </th>
-                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
-                  Menu Status
-                </th>
-                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
-                  Volume Share
-                </th>
-                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
-                  Quantity Sold
-                </th>
-                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
-                  Sales Amount
-                </th>
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <tr>
+                <th className="px-5 py-3">Food Item</th>
+                <th className="px-5 py-3">Menu Status</th>
+                <th className="px-5 py-3">Volume Share</th>
+                <th className="px-5 py-3 text-right">Quantity Sold</th>
+                <th className="px-5 py-3 text-right">Sales Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-outline-variant/60">
+            <tbody className="divide-y divide-slate-200">
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-10 text-center text-sm text-on-surface-variant">
+                  <td colSpan={5} className="px-5 py-10 text-center text-sm text-slate-400">
                     Loading statistics...
                   </td>
                 </tr>
               ) : stats.items.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-10 text-center text-sm text-on-surface-variant">
+                  <td colSpan={5} className="px-5 py-10 text-center text-sm text-slate-500">
                     No sales recorded for the selected date range.
                   </td>
                 </tr>
               ) : (
                 stats.items.map((item) => (
-                  <tr
-                    key={`${item.menuItemId}-${item.name}`}
-                    className="hover:bg-surface-container-low/60"
-                  >
-                    <td className="px-4 py-3.5 text-sm font-semibold text-on-surface">
-                      {item.name}
-                    </td>
-                    <td className="px-4 py-3.5">
+                  <tr key={`${item.menuItemId}-${item.name}`} className="hover:bg-slate-50/70">
+                    <td className="px-5 py-3 font-semibold text-slate-900">{item.name}</td>
+                    <td className="px-5 py-3">
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                           item.isActive
-                            ? 'bg-success-container text-on-success-container'
-                            : 'bg-surface-container-high text-on-surface-variant'
+                            ? 'bg-emerald-50 text-emerald-700'
+                            : 'bg-slate-100 text-slate-600'
                         }`}
                       >
                         {item.isActive ? 'Active' : 'Archived'}
                       </span>
                     </td>
-                    <td className="w-64 px-4 py-3.5">
-                      <div className="h-2.5 w-full overflow-hidden rounded-full bg-surface-container-high">
+                    <td className="w-48 px-5 py-3">
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className="h-full rounded-full bg-primary"
+                          className="h-full rounded-full bg-emerald-600"
                           style={{ width: `${Math.round((item.quantitySold / maxQty) * 100)}%` }}
                         />
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-sm font-bold text-on-surface tabular-nums">
+                    <td className="px-5 py-3 text-right font-mono font-bold text-slate-900 tabular-nums">
                       {item.quantitySold}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-sm font-bold text-on-surface tabular-nums">
+                    <td className="px-5 py-3 text-right font-mono font-semibold text-slate-700 tabular-nums">
                       {formatCurrency(item.salesAmount)}
                     </td>
                   </tr>
@@ -179,7 +162,7 @@ export default function StatisticsPage() {
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
     </div>
   );
 }
