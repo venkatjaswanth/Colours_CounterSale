@@ -1,13 +1,11 @@
 const envUrl = import.meta.env.VITE_API_URL;
-const isDeployedHost =
-  import.meta.env.PROD &&
+const isLocalhost =
   typeof window !== 'undefined' &&
-  window.location.hostname !== 'localhost' &&
-  window.location.hostname !== '127.0.0.1';
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
-const API_BASE_URL = isDeployedHost
-  ? '/api'
-  : envUrl || 'http://localhost:5000/api';
+const API_BASE_URL = isLocalhost
+  ? envUrl || 'http://localhost:5000/api'
+  : '/api';
 
 let authToken = sessionStorage.getItem('pos_access_token') || '';
 let refreshToken = sessionStorage.getItem('pos_refresh_token') || '';
