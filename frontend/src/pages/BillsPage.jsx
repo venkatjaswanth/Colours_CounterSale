@@ -72,32 +72,35 @@ export default function BillsPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="flex flex-col gap-5">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Bills — Transaction History</h1>
-        <p className="text-xs text-slate-500">
+        <h1 className="text-2xl font-bold tracking-tight text-on-surface">
+          Bills — Transaction History
+        </h1>
+        <p className="text-sm font-medium text-on-surface-variant">
           All confirmed counter transactions, sorted latest first.
         </p>
       </div>
 
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-medium text-red-700">
+        <div className="rounded-md border border-error/30 bg-error-container px-4 py-2.5 text-xs font-semibold text-on-error-container">
           {error}
         </div>
       )}
 
       {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="relative w-full max-w-xs">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <label className="relative w-full max-w-xs">
+          <span className="sr-only">Search bill or token number</span>
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-on-surface-variant" />
           <input
-            type="text"
+            type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search bill # or token #..."
-            className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm focus:border-emerald-600 focus:outline-none"
+            className="w-full rounded-md border border-outline-variant bg-surface-container-lowest py-2 pl-9 pr-3 text-sm font-medium text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
           />
-        </div>
+        </label>
 
         <DateRangeFilter
           preset={preset}
@@ -109,60 +112,76 @@ export default function BillsPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
-              <tr>
-                <th className="px-4 py-3">Bill No</th>
-                <th className="px-4 py-3">Token No</th>
-                <th className="px-4 py-3">Date</th>
-                <th className="px-4 py-3">Time</th>
-                <th className="px-4 py-3">Items Purchased</th>
-                <th className="px-4 py-3 text-center">Qty</th>
-                <th className="px-4 py-3 text-right">Grand Total</th>
-                <th className="px-4 py-3 text-right">Actions</th>
+          <table className="w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b border-outline-variant bg-surface-container-low">
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                  Bill No
+                </th>
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                  Token No
+                </th>
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                  Date
+                </th>
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                  Time
+                </th>
+                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                  Items Purchased
+                </th>
+                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                  Qty
+                </th>
+                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                  Grand Total
+                </th>
+                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+                  Actions
+                </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-outline-variant/60">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-sm text-slate-400">
+                  <td colSpan={8} className="px-4 py-10 text-center text-sm text-on-surface-variant">
                     Loading transaction history...
                   </td>
                 </tr>
               ) : bills.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-sm text-slate-500">
+                  <td colSpan={8} className="px-4 py-10 text-center text-sm text-on-surface-variant">
                     No confirmed bills found for the selected filter.
                   </td>
                 </tr>
               ) : (
                 bills.map((bill) => (
-                  <tr key={bill.id} className="hover:bg-slate-50/70">
-                    <td className="px-4 py-3 font-mono font-semibold text-slate-900">
+                  <tr key={bill.id} className="hover:bg-surface-container-low/60">
+                    <td className="px-4 py-3 font-mono text-xs font-bold text-on-surface">
                       #{bill.billNumber}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex rounded-md bg-amber-50 px-2 py-0.5 font-mono text-xs font-bold text-amber-800">
+                      <span className="inline-flex rounded-full bg-secondary-container px-2.5 py-0.5 font-mono text-xs font-bold text-on-secondary-container">
                         #{formatToken(bill.tokenNumber)}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
+                    <td className="px-4 py-3 font-mono text-xs font-bold text-on-surface-variant tabular-nums">
                       {formatDate(bill.createdAt)}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
+                    <td className="px-4 py-3 font-mono text-xs font-bold text-on-surface-variant tabular-nums">
                       {formatTime(bill.createdAt)}
                     </td>
-                    <td className="max-w-xs px-4 py-3 text-xs text-slate-700">
+                    <td className="max-w-xs px-4 py-3 text-sm font-medium text-on-surface">
                       {bill.items
                         .map((i) => `${i.itemNameSnapshot} (${i.quantity})`)
                         .join(', ')}
                     </td>
-                    <td className="px-4 py-3 text-center font-mono text-xs font-semibold tabular-nums">
+                    <td className="px-4 py-3 text-right font-mono text-xs font-bold text-on-surface tabular-nums">
                       {bill.totalQuantity}
                     </td>
-                    <td className="px-4 py-3 text-right font-mono font-bold text-slate-900 tabular-nums">
+                    <td className="px-4 py-3 text-right font-mono text-sm font-bold text-on-surface tabular-nums">
                       {formatCurrency(bill.totalAmount)}
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -170,7 +189,7 @@ export default function BillsPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedBill(bill)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                          className="inline-flex items-center gap-1 rounded-md border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-xs font-semibold text-on-surface hover:bg-surface-container-low"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>View</span>
@@ -178,7 +197,7 @@ export default function BillsPage() {
                         <button
                           type="button"
                           onClick={() => setPrintBill(bill)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                          className="inline-flex items-center gap-1 rounded-md bg-success-container px-2.5 py-1 text-xs font-semibold text-on-success-container hover:bg-success-container/80"
                         >
                           <Printer className="h-3.5 w-3.5" />
                           <span>Reprint</span>
@@ -193,17 +212,17 @@ export default function BillsPage() {
         </div>
 
         {/* Server-side Pagination Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant bg-surface-container-low px-4 py-3 text-xs text-on-surface-variant">
           <span>
             Showing{' '}
-            <strong className="text-slate-900">
+            <strong className="text-on-surface">
               {pagination.total === 0 ? 0 : (pagination.page - 1) * pagination.limit + 1}
             </strong>
             –
-            <strong className="text-slate-900">
+            <strong className="text-on-surface">
               {Math.min(pagination.page * pagination.limit, pagination.total)}
             </strong>{' '}
-            of <strong className="text-slate-900">{pagination.total}</strong> bills
+            of <strong className="text-on-surface">{pagination.total}</strong> bills
           </span>
 
           <div className="flex items-center gap-2">
@@ -211,19 +230,19 @@ export default function BillsPage() {
               type="button"
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={pagination.page <= 1}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-md border border-outline-variant bg-surface-container px-3 py-1 text-xs font-semibold text-on-surface hover:bg-surface-container-lowest disabled:cursor-not-allowed disabled:opacity-60"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               <span>Previous</span>
             </button>
-            <span className="font-mono font-semibold text-slate-800">
+            <span className="px-2 font-mono text-xs font-bold text-on-surface">
               Page {pagination.page} of {pagination.totalPages}
             </span>
             <button
               type="button"
               onClick={() => setCurrentPage((p) => Math.min(pagination.totalPages, p + 1))}
               disabled={pagination.page >= pagination.totalPages}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-md border border-outline-variant bg-surface-container px-3 py-1 text-xs font-semibold text-on-surface hover:bg-surface-container-lowest disabled:cursor-not-allowed disabled:opacity-60"
             >
               <span>Next</span>
               <ChevronRight className="h-3.5 w-3.5" />
