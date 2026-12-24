@@ -17,6 +17,9 @@ const frontendIndexPath = path.join(frontendDistPath, 'index.html');
 
 const app = express();
 
+// Trust Render / reverse-proxy headers so express-rate-limit works in production
+app.set('trust proxy', 1);
+
 app.use(
   helmet({
     contentSecurityPolicy: {
