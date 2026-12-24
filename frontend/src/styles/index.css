@@ -4,9 +4,9 @@
 
 @layer base {
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #f8fafc;
-    color: #0f172a;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    background-color: #FAF9F5;
+    color: #1B1C1A;
   }
 }
 
